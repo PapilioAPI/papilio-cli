@@ -10,12 +10,14 @@
 
 Register commands, render terminal output and connect optional Typer and Dishka integrations.
 
-## Local installation
+Use Terminal for output. Register async commands on Typer when you need dependency injection. Help and version output open no application scope.
 
-Development checkout · Python >=3.11. Place the matching Papilio wheels in a sibling `wheels/` directory when installing local dependencies.
+## Install from source
+
+Development build • Python >=3.11. Run in a virtual environment from the repository root.
 
 ```sh
-python -m pip install --find-links ../wheels .
+python -m pip install .
 ```
 
 ## Example
@@ -24,10 +26,17 @@ python -m pip install --find-links ../wheels .
 from papilio_cli import Terminal
 
 terminal = Terminal()
+terminal.json({"processed": 3, "failed": 0})
 ```
-
-[More examples](docs/examples.md)
 
 ## Optional features
 
 `click`, `dishka`
+
+Example installation
+
+```sh
+python -m pip install ".[click]"
+```
+
+[Usage and configuration](docs/README.md) · [GitHub Issues](https://github.com/PapilioAPI/papilio-cli/issues)

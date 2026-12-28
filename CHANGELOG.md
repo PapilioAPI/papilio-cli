@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Register Dishka bindings through `Commands.register`. Remove the standalone `papilio_cli.dependencies.dishka.bind` import.
+- Load presentation dependencies on demand.
+
 Register commands, render terminal output and connect optional Typer and Dishka integrations.
 
 ## Earlier releases

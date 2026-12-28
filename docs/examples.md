@@ -1,5 +1,7 @@
 # Papilio CLI examples
 
+> Development checkout · [Install from source](../README.md#install-from-source) first. Use the matching checkout for any Papilio package named in the examples.
+
 ## Try the banner
 
 Install the package and preview a startup banner.

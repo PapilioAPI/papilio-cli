@@ -10,12 +10,14 @@
 
 ثبت دستورها، نمایش خروجی ترمینال و اتصال اختیاری Typer و Dishka.
 
-## نصب محلی
+برای خروجی از Terminal و برای تزریق وابستگی از ثبت دستور روی Typer استفاده کنید. نمایش راهنما و نسخه به ساختن سرویس‌های برنامه نیازی ندارد.
 
-این نسخه در حال توسعه است. برای نصب وابستگی‌های داخلی، بسته‌های Wheel هم‌نسخه را در پوشهٔ `wheels/` کنار مخزن قرار دهید.
+## نصب از سورس
+
+نسخهٔ توسعه • پایتون >=3.11. در محیط مجازی و از ریشهٔ مخزن اجرا کنید.
 
 ```sh
-python -m pip install --find-links ../wheels .
+python -m pip install .
 ```
 
 ## نمونه
@@ -24,8 +26,17 @@ python -m pip install --find-links ../wheels .
 from papilio_cli import Terminal
 
 terminal = Terminal()
+terminal.json({"processed": 3, "failed": 0})
 ```
 
 ## امکانات اختیاری
 
 `click`, `dishka`
+
+نمونهٔ نصب
+
+```sh
+python -m pip install ".[click]"
+```
+
+[راهنمای استفاده و تنظیمات](docs/README.md) · [GitHub Issues](https://github.com/PapilioAPI/papilio-cli/issues)

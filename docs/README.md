@@ -1,5 +1,7 @@
 # Papilio CLI toolkit
 
+> Development checkout · [Install from source](../README.md#install-from-source) first. Use the matching checkout for any Papilio package named in the examples.
+
 A project owns its commands, exit codes, logger setup, and launch lifecycle.
 Papilio CLI supplies the terminal presentation. Importing it does not install
 handlers, start the console, or load a command framework.
@@ -171,3 +173,7 @@ synchronous and run after cleanup. Unhandled exceptions propagate.
 The command entrypoint owns its asyncio loop. In async code, await the
 original function with explicit dependencies. Keep synchronous commands on
 the native Typer group.
+
+## Command registration migration
+
+Use `Commands.register(group, scope, error_handlers=...)` for grouped commands. The old `papilio_cli.dependencies.dishka.bind` path is no longer exported. Install the Dishka extra and pass your scope factory at registration.
