@@ -93,3 +93,12 @@ def test_prompts_delegate_interactive_input_to_rich(
     )
     assert "Proceed?" in output.getvalue()
     assert "Queue" in output.getvalue()
+
+
+def test_json_preserves_large_integers_and_rejects_nonfinite_values() -> None:
+    stream = StringIO()
+    terminal = Terminal(stdout=stream)
+    terminal.json({1: 2**72})
+    with pytest.raises(ValueError):
+        terminal.json(float("nan"))
+    assert stream.getvalue() == '{"1": 4722366482869645213696}\n'

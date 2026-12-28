@@ -48,3 +48,24 @@ def test_installed_preview_rejects_malformed_startup_details() -> None:
     assert result.returncode == 2
     assert result.stdout == ""
     assert "--detail requires LABEL=VALUE" in result.stderr
+
+
+def test_help_and_version_skip_rendering_imports() -> None:
+    script = """
+import sys
+from papilio_cli._main import main
+
+try:
+    main()
+finally:
+    assert "rich.console" not in sys.modules
+    assert "pyfiglet" not in sys.modules
+"""
+    for option in ("--version", "--help"):
+        result = run(
+            [executable, "-I", "-c", script, option],
+            capture_output=True,
+            text=True,
+            timeout=10,
+        )
+        assert result.returncode == 0, result.stderr

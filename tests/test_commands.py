@@ -48,7 +48,6 @@ def app(events: list[str]) -> typer.Typer:
 
     commands = Commands()
 
-    @commands.command("show")
     async def show_role(
         item_id: int,
         reader: FromDishka[Reader],
@@ -60,14 +59,18 @@ def app(events: list[str]) -> typer.Typer:
         else:
             typer.echo(name)
 
-    @commands.error_handler(KeyError)
     def missing(exc: KeyError) -> str:
         assert events[-1] == "close"
         return "role_not_found"
 
+    registered = commands.command("show")(show_role)
+    formatter = commands.error_handler(KeyError)(missing)
+    assert registered is show_role
+    assert formatter is missing
+
     root = typer.Typer()
     roles = typer.Typer()
-    commands.register(roles, scope, error_handlers={LookupError: str})
+    commands.register(roles, scope, error_handlers={LookupError: str, KeyError: str})
     root.add_typer(roles, name="roles")
     return root
 
@@ -121,7 +124,6 @@ def test_unhandled_error_propagates_after_cleanup(
 def test_project_error_handler_and_fresh_groups() -> None:
     commands = Commands()
 
-    @commands.command()
     async def find_role() -> None:
         raise KeyError("private details")
 
@@ -129,6 +131,9 @@ def test_project_error_handler_and_fresh_groups() -> None:
     async def scope() -> AsyncGenerator[AsyncContainer, None]:
         async with make_async_container() as container:
             yield container
+
+    registered = commands.command()(find_role)
+    assert registered is find_role
 
     for message in ("first", "second"):
 
@@ -154,3 +159,30 @@ def test_duplicate_name_is_rejected() -> None:
 
     with pytest.raises(ValueError, match="create-root"):
         commands.command("create-root")(create_root)
+
+
+@pytest.mark.parametrize(
+    ("error", "code"),
+    [(typer.Exit(7), 7), (typer.Abort(), 1), (typer.BadParameter("bad input"), 2)],
+)
+def test_native_exits_bypass_application_handlers(error: Exception, code: int) -> None:
+    async def reject() -> None:
+        raise error
+
+    @asynccontextmanager
+    async def scope() -> AsyncGenerator[AsyncContainer, None]:
+        async with make_async_container() as container:
+            yield container
+
+    commands = Commands()
+    commands.command()(reject)
+    group = typer.Typer()
+
+    def intercept(_: Exception) -> str:
+        return "intercepted"
+
+    commands.register(group, scope, error_handlers={Exception: intercept})
+    result = CliRunner().invoke(group, [])
+    assert result.exit_code == code
+    assert not result.stdout
+    assert "intercepted" not in result.stderr
