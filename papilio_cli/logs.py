@@ -1,7 +1,7 @@
 from rich.console import Console
 from rich.logging import RichHandler
 
-from ..terminal._theme import TERMINAL_THEME
+from ._internal._theme import TERMINAL_THEME
 
 
 def log_handler(

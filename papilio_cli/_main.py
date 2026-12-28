@@ -1,8 +1,6 @@
 from argparse import ArgumentParser, Namespace
 from importlib.metadata import version
 
-from .banner import show_banner
-
 
 class _Options(Namespace):
     title: str
@@ -31,4 +29,7 @@ def main() -> None:
         if not key or not sep:
             parser.error("--detail requires LABEL=VALUE")
         details[key] = value
+
+    from .banner import show_banner
+
     show_banner(options.title, subtitle=options.subtitle, details=details)

@@ -4,7 +4,7 @@ from typing import IO, Literal
 from rich.console import Console
 from rich.text import Text
 
-from ._theme import TERMINAL_THEME
+from ._internal._theme import TERMINAL_THEME
 
 Tone = Literal["info", "success", "warning", "error"]
 _STYLES: dict[Tone, str] = {
