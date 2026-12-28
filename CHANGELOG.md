@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+Register commands, render terminal output and connect optional Typer and Dishka integrations.
+
+## Earlier releases
+
+
 ## 0.2.0
 
 - Add `papilio_cli.commands.Commands` and the optional `dishka` extra for

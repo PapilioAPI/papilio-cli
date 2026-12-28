@@ -11,7 +11,7 @@ from papilio_cli import Terminal, show_banner
 
 terminal = Terminal()
 show_banner(
-    "papilio-tasks",
+    "papilio-taskiq",
     subtitle="Starting the Taskiq worker",
     details={"Entry point": "app.tasks:broker", "Queue": "orders"},
     console=terminal.err,
@@ -26,9 +26,9 @@ narrow terminals, and is omitted when stderr is redirected.
 Preview layouts without starting a service.
 
 ```bash
-papilio-cli papilio-tasks --subtitle "Starting the Taskiq worker" \
+papilio-cli papilio-taskiq --subtitle "Starting the Taskiq worker" \
   --detail "Entry point=app.tasks:broker" --detail "Queue=orders"
-papilio-cli papilio-api --subtitle "Starting the HTTP server" \
+papilio-cli papilio-fastapi --subtitle "Starting the HTTP server" \
   --detail "Runtime=FastAPI / Uvicorn"
 ```
 
