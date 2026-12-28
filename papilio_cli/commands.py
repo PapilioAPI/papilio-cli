@@ -1,19 +1,21 @@
+"""Declare commands and connect them to a caller-owned CLI."""
+
 from __future__ import annotations
 
-from collections.abc import Callable, Coroutine, Mapping
+from collections.abc import Callable, Mapping
 from inspect import iscoroutinefunction
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, TypeVar
+
+from ._types import Command, ErrorHandler, ScopeFactory
 
 if TYPE_CHECKING:
-    from contextlib import AbstractAsyncContextManager
-
-    from dishka import AsyncContainer
+    from rich_click import RichHelpConfiguration
     from typer import Typer
 
-Command = Callable[..., Coroutine[Any, Any, object]]
+__all__ = ["Commands", "click_help"]
+
 _CommandT = TypeVar("_CommandT", bound=Command)
 _Error = TypeVar("_Error", bound=Exception)
-ErrorHandler = Callable[..., str]
 
 
 class Commands:
@@ -51,13 +53,14 @@ class Commands:
     def register(
         self,
         group: Typer,
-        scope: Callable[[], AbstractAsyncContextManager[AsyncContainer]],
+        scope: ScopeFactory,
         *,
         error_handlers: Mapping[type[Exception], ErrorHandler] | None = None,
     ) -> None:
         """Attach handlers to a Typer group using the caller's command scope."""
         try:
-            from ..dependencies.dishka import bind
+            from ._internal._dishka import bind
+            from ._internal._typer import callback
         except ModuleNotFoundError as exc:
             if exc.name not in {"dishka", "typer"}:
                 raise
@@ -69,5 +72,28 @@ class Commands:
         handlers = dict(error_handlers or {})
         handlers.update(self._handlers)
         for name, func in self._commands.items():
-            callback = bind(func, scope, handlers)
-            group.command(name)(callback)
+            execute = bind(func, scope)
+            invoke = callback(execute, handlers)
+            group.command(name)(invoke)
+
+
+def click_help() -> RichHelpConfiguration:
+    """Supply Papilio's colors without changing Rich Click's global defaults."""
+    try:
+        from rich_click import RichHelpConfiguration
+    except ModuleNotFoundError as error:
+        if error.name != "rich_click":
+            raise
+        raise ModuleNotFoundError(
+            "Install papilio-cli[click] to use the Rich Click theme.",
+            name=error.name,
+        ) from error
+
+    return RichHelpConfiguration(
+        style_option="bold bright_cyan",
+        style_command="bold bright_cyan",
+        style_switch="bright_blue",
+        style_metavar="yellow",
+        style_options_panel_border="bright_blue",
+        style_commands_panel_border="bright_blue",
+    )
