@@ -108,3 +108,16 @@ def test_noninteractive_console_remains_quiet() -> None:
     console = Console(file=stream, force_terminal=False)
     show_banner("papilio-api", console=console)
     assert stream.getvalue() == ""
+
+
+def test_dumb_terminal_skips_font_rendering(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("TERM", "dumb")
+
+    def unexpected_render(*args: object, **kwargs: object) -> None:
+        pytest.fail("A plain terminal cannot display a wordmark")
+
+    monkeypatch.setattr(Figlet, "renderText", unexpected_render)
+    stream = StringIO()
+    console = Console(file=stream, width=80, force_terminal=True)
+    show_banner("papilio-cli", subtitle="Ready", console=console)
+    assert stream.getvalue() == "papilio-cli\nReady\n"
