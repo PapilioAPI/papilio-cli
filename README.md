@@ -1,7 +1,7 @@
 <div align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
-    <img src="assets/banner-light.svg" width="540" alt="Papilio CLI">
+    <img src="assets/banner-light.svg" width="1120" alt="Papilio CLI">
   </picture>
   <h1>Papilio CLI</h1>
 </div>
@@ -12,9 +12,9 @@ Register commands, render terminal output and connect optional Typer and Dishka 
 
 Use Terminal for output. Register async commands on Typer when you need dependency injection. Help and version output open no application scope.
 
-## Install from source
+## Install from a checkout
 
-Development build • Python >=3.11. Run in a virtual environment from the repository root.
+Python >=3.11 · Run from the repository root in a virtual environment.
 
 ```sh
 python -m pip install .
@@ -38,5 +38,9 @@ Example installation
 ```sh
 python -m pip install ".[click]"
 ```
+
+## Related packages
+
+[`papilio-helpers`](https://github.com/PapilioAPI/papilio-helpers) · [All Papilio packages](https://github.com/PapilioAPI/papilio#explore-the-ecosystem)
 
 [Usage and configuration](docs/README.md) · [GitHub Issues](https://github.com/PapilioAPI/papilio-cli/issues)
