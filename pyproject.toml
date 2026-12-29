@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "papilio-cli"
-version = "0.1.0.dev0"
+version = "0.1.0"
 description = "Shared Rich terminal presentation for Papilio"
 readme = "README.md"
 requires-python = ">=3.11"
@@ -63,3 +63,6 @@ target-version = "py311"
 
 [tool.ruff.lint]
 select = ["E", "F", "I"]
+
+[tool.flow.test]
+extras = ["click", "dishka"]
