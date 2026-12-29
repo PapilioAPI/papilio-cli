@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.1.0
+## 0.0.1
 
 - Register Dishka bindings through `Commands.register`. Remove the standalone `papilio_cli.dependencies.dishka.bind` import.
 - Load presentation dependencies on demand.
